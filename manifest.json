@@ -1,0 +1,33 @@
+{
+  "name": "Netflix ratings",
+  "description": "Gives ratings for titles",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": ["tabs", "activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "https://www.netflix.com/*"
+  ],
+  "background": {
+    "service_worker": "app/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.netflix.com/*"],
+      "js": ["app/util.js","app/content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["https://*.netflix.com/*"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup/index.html"
+  },
+  "icons": { 
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png" 
+  }
+}
